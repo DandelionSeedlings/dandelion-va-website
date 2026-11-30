@@ -28,7 +28,7 @@ export const PRODUCTS = {
   interactive: { label: 'Interactive Suite', rands: 2650, group: 'Invitation suites', deposit: true, blurb: 'Custom domain, countdown, MemoryBloom, song requests, Add to Calendar and an animated WhatsApp invite.' },
   bespoke: { label: 'Bespoke Suite (starting price)', rands: 4500, group: 'Invitation suites', deposit: true, blurb: 'Fully custom design. Final price is confirmed with you after we chat, so this secures your date at the starting price.' },
   memorybloom: { label: 'MemoryBloom', rands: 350, group: 'Standalone products', blurb: 'Live guest photo gallery with a QR code, online for 30 days.' },
-  weddingbloom: { label: 'The Wedding Bloom', rands: 750, group: 'Standalone products', blurb: 'The Wedding Bloom guest experience.' },
+  weddingbloom: { label: 'The Wedding Bloom', rands: 750, group: 'Standalone products', blurb: 'Your full wedding planner in your own Google Sheet: budget, guests, suppliers, seating and the day-of timeline.' },
   rsvpbloom: { label: 'RSVPBloom', rands: 400, group: 'Standalone products', blurb: 'Guest list and RSVP tracking in your own Google Sheet.' },
   domain: { label: 'Custom .co.za domain (per year)', rands: 250, group: 'Add-ons', blurb: 'Your own web address for your invitation.' },
   hosting: { label: 'Extended 6-month hosting', rands: 200, group: 'Add-ons', blurb: 'Keep your invitation online for six more months.' },

@@ -15,19 +15,19 @@ const WA_LINK = 'https://wa.me/27728393087'
 const ENQUIRY_ENDPOINT = 'PASTE_YOUR_CENTRAL_ENQUIRIES_EXEC_URL_HERE'
 
 const includedItems = [
-  { title: 'A guest list that lives in your own Sheet', desc: 'Add guests one at a time or import a list — name, side, party size, email, phone, dietary notes, all in one place.' },
-  { title: 'Share one link, for everyone', desc: 'Drop your single RSVP link anywhere — WhatsApp, a printed card, your own site — and guests type their name to respond.' },
+  { title: 'A guest list that lives in your own Sheet', desc: 'Add guests one at a time or import a list: name, side, party size, email, phone, dietary notes, all in one place.' },
+  { title: 'Share one link, for everyone', desc: 'Drop your single RSVP link anywhere (WhatsApp, a printed card, your own site) and guests type their name to respond.' },
   { title: 'Or send everyone their own personal invite', desc: "Email each guest their own link straight from the Guests page, one at a time or all at once. It opens already filled in with their name, so there's nothing to retype." },
-  { title: 'RSVPs land automatically', desc: 'Attending or not, party size, meal choice, dietary notes — it all writes straight into your guest list the moment they respond.' },
+  { title: 'RSVPs land automatically', desc: 'Attending or not, party size, meal choice, dietary notes. It all writes straight into your guest list the moment they respond.' },
   { title: 'A simple dashboard', desc: "A countdown and a running tally of who's attending, declined, or still pending, so you're never guessing." },
   { title: 'Yours, no subscription', desc: 'One once-off payment. Your own copy, your own Google Sheet, no monthly fee, ever.' },
 ]
 
 const howItWorks = [
-  { n: '1', title: 'Tell me a bit about your wedding', desc: 'Your names, your date, your venue — a two-minute form.' },
+  { n: '1', title: 'Tell me a bit about your wedding', desc: 'Your names, your date, your venue. A two-minute form.' },
   { n: '2', title: 'Your copy gets set up', desc: "I hand you your own RSVPBloom, ready to go, with a short Welcome page walking you through it." },
   { n: '3', title: 'Add your guests', desc: 'Type them in yourself, or send me a list and I\'ll load it for you.' },
-  { n: '4', title: 'Share your link, or send invites', desc: 'Your choice, on a guest-by-guest basis — mix both if that suits your list.' },
+  { n: '4', title: 'Share your link, or send invites', desc: 'Your choice, on a guest-by-guest basis. Mix both if that suits your list.' },
 ]
 
 export default function RsvpBloomPage() {
@@ -82,7 +82,7 @@ export default function RsvpBloomPage() {
               className="px-8 py-4 rounded-full text-white font-medium shadow-lg transition-transform hover:-translate-y-0.5"
               style={{ background: '#7C8B68', boxShadow: '0 10px 25px -8px rgba(124,139,104,0.5)' }}
             >
-              Get RSVPBloom — R400
+              Get RSVPBloom, R400
             </a>
             <a
               href={WA_LINK}
@@ -158,6 +158,10 @@ export default function RsvpBloomPage() {
                 'Pre-filled, locked invite links per guest',
                 'Simple RSVP dashboard & countdown',
                 'No subscription, ever',
+              ]}
+              actions={[
+                { label: 'Pay now, R400', href: '/wishes/pay?product=rsvpbloom', primary: true },
+                { label: 'Ask a question first', href: '#order' },
               ]}
             />
           </Reveal>

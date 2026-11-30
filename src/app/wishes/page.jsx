@@ -42,7 +42,7 @@ const features = [
 
 const steps = [
   { n: '1', title: 'Tell me your story', desc: 'Your names, your colours, your photos, your vibe.' },
-  { n: '2', title: 'I design it, by hand', desc: 'No templates dropped in and reskinned — built to fit the two of you.' },
+  { n: '2', title: 'I design it, by hand', desc: 'No templates dropped in and reskinned. Built to fit the two of you.' },
   { n: '3', title: 'You review and refine', desc: 'We go back and forth until it feels exactly right.' },
   { n: '4', title: 'Your link goes live', desc: 'RSVPs, dietary notes, and song requests start rolling in automatically.' },
 ]
@@ -69,7 +69,7 @@ const rsvpBloomSteps = [
 ]
 
 const extras = [
-  { name: 'MemoryBloom — Interactive Guest Photo Album', desc: 'Guests scan one QR code and upload unlimited photos to a shared live gallery. The album stays live for 30 days after the event.', price: 'R350', href: '/wishes/photo-album' },
+  { name: 'MemoryBloom: Interactive Guest Photo Album', desc: 'Guests scan one QR code and upload unlimited photos to a shared live gallery. The album stays live for 30 days after the event.', price: 'R350', href: '/wishes/memorybloom' },
   { name: 'Flip-to-Invite Save-the-Date', desc: 'Goes live early with a teaser & countdown, flips to the full invite when ready.', price: 'R250', promo: 'Free for now' },
   { name: 'Custom .co.za Domain', desc: 'Standalone domain registration for Essential tier or solo buyers.', price: 'R250/yr' },
   { name: 'Extended 6-Month Hosting', desc: 'Keeps your site and photo gallery online for longer.', price: 'R200' },
@@ -127,12 +127,12 @@ const vendorCategories = [
 ]
 
 const faqs = [
-  { q: 'Do my guests need an app?', a: 'No — it opens like any webpage, right in their browser.' },
+  { q: 'Do my guests need an app?', a: 'No, it opens like any webpage, right in their browser.' },
   { q: 'Can I make changes after it’s live?', a: 'Yes, within the revision window included in your package.' },
   { q: 'What if a guest doesn’t have a smartphone?', a: 'We can add a simple printable card with the link and a QR code.' },
   { q: 'How do RSVPs reach me?', a: 'Automatically, in a live guest list you can check anytime.' },
-  { q: 'Can I use my own domain?', a: 'Yes, optional — or use the free Dandelion Wishes link.' },
-  { q: 'Can I get my invitation in Afrikaans?', a: 'Yes — Afrikaans is available on request, just mention it when you start your invitation.' },
+  { q: 'Can I use my own domain?', a: 'Yes, optional. Or use the free Dandelion Wishes link.' },
+  { q: 'Can I get my invitation in Afrikaans?', a: 'Yes, Afrikaans is available on request. Just mention it when you start your invitation.' },
 ]
 
 export default function WishesPage() {
@@ -180,18 +180,14 @@ export default function WishesPage() {
           >
             Your love story,
             <br />
-            beautifully told
-            <span className="text-4xl" style={{ fontFamily: "'Alex Brush', cursive", color: '#B87D7D' }}>
-              {' '}
-              —{' '}
-            </span>
+            beautifully told,
             <br />
             <span className="italic" style={{ color: '#6b7859' }}>
               before it&apos;s even happened.
             </span>
           </h1>
           <p className="max-w-md mx-auto leading-relaxed mb-9 text-[15px] text-[#3A3A3A]/85">
-            One link. Every detail your guests need — RSVP, map, music, and more — held in one
+            One link. Every detail your guests need, from the RSVP to the map and music, held in one
             beautiful page, designed just for the two of you.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center mb-6">
@@ -243,7 +239,7 @@ export default function WishesPage() {
             A single link. Everything your guests need.
           </h2>
           <p className="text-[#3A3A3A]/80 leading-relaxed mb-10">
-            Instead of paper, your invitation lives online — one elegant page your guests open on
+            Instead of paper, your invitation lives online. One page your guests open on
             their phone. They RSVP right there. They see the map, the schedule, the dress code. No
             app to download, no account to make. Just open the link and everything&apos;s there.
           </p>
@@ -348,16 +344,16 @@ export default function WishesPage() {
                 </ul>
                 <p className="text-sm text-[#3A3A3A]/70 mb-5">
                   Usually <span className="line-through opacity-60">R750</span>{' '}
-                  <span className="font-medium text-[#5C4A3A]">R350</span> — launch special
+                  <span className="font-medium text-[#5C4A3A]">R350</span> launch special
                 </p>
                 <div className="flex flex-wrap gap-3">
-                  <a href="/wishes/photo-album" className="inline-block px-6 py-2.5 rounded-full text-sm font-medium text-white" style={{ background: '#7C8B68' }}>
-                    Get MemoryBloom — R350
+                  <a href="/wishes/memorybloom" className="inline-block px-6 py-2.5 rounded-full text-sm font-medium text-white" style={{ background: '#7C8B68' }}>
+                    Get MemoryBloom, R350
                   </a>
                   <a href="/wishes/pay?product=memorybloom" className="inline-block px-6 py-2.5 rounded-full text-sm font-medium text-white" style={{ background: '#5C4A3A' }}>
-                    Pay now — R350
+                    Pay now, R350
                   </a>
-                  <a href="/wishes/photo-album#showcase" className="inline-block px-6 py-2.5 rounded-full text-sm font-medium border" style={{ borderColor: '#7C8B68', color: '#7C8B68' }}>
+                  <a href="/wishes/memorybloom#demo" className="inline-block px-6 py-2.5 rounded-full text-sm font-medium border" style={{ borderColor: '#7C8B68', color: '#7C8B68' }}>
                     See a live demo
                   </a>
                 </div>
@@ -372,7 +368,7 @@ export default function WishesPage() {
                   <h3 className="text-2xl text-[#5C4A3A]" style={{ fontFamily: "'Cormorant Garamond', serif" }}>The Wedding Bloom</h3>
                 </div>
                 <p className="text-sm text-[#3A3A3A]/75 mb-6">
-                  Your invitation is only part of the day. This is everything behind it — budget,
+                  Your invitation is only part of the day. This is everything behind it: budget,
                   guests, suppliers, seating and the day-of timeline, in your own Google Sheet.
                 </p>
                 <ul className="space-y-2.5 text-sm text-[#3A3A3A]/80 mb-6 flex-1">
@@ -384,14 +380,14 @@ export default function WishesPage() {
                   ))}
                 </ul>
                 <p className="text-sm text-[#3A3A3A]/70 mb-5">
-                  One once-off payment <span className="font-medium text-[#5C4A3A]">R750</span> — no subscription, ever
+                  One once-off payment <span className="font-medium text-[#5C4A3A]">R750</span>, no subscription, ever
                 </p>
                 <div className="flex flex-wrap gap-3">
                   <a href="/wishes/wedding-bloom" className="inline-block px-6 py-2.5 rounded-full text-sm font-medium text-white" style={{ background: '#7C8B68' }}>
-                    Get The Wedding Bloom — R750
+                    Get The Wedding Bloom, R750
                   </a>
                   <a href="/wishes/pay?product=weddingbloom" className="inline-block px-6 py-2.5 rounded-full text-sm font-medium text-white" style={{ background: '#5C4A3A' }}>
-                    Pay now — R750
+                    Pay now, R750
                   </a>
                   <a href={WA_LINK} target="_blank" rel="noopener noreferrer" className="inline-block px-6 py-2.5 rounded-full text-sm font-medium border" style={{ borderColor: '#7C8B68', color: '#7C8B68' }}>
                     Ask a question
@@ -409,7 +405,7 @@ export default function WishesPage() {
                 </div>
                 <p className="text-sm text-[#3A3A3A]/75 mb-6">
                   Already sorted for an invitation, or don&apos;t need the full planner? This is the
-                  bare essentials — a guest list and RSVP, nothing else.
+                  bare essentials: a guest list and RSVP, nothing else.
                 </p>
                 <ul className="space-y-2.5 text-sm text-[#3A3A3A]/80 mb-6 flex-1">
                   {rsvpBloomSteps.map((s) => (
@@ -420,14 +416,14 @@ export default function WishesPage() {
                   ))}
                 </ul>
                 <p className="text-sm text-[#3A3A3A]/70 mb-5">
-                  One once-off payment <span className="font-medium text-[#5C4A3A]">R400</span> — no subscription, ever
+                  One once-off payment <span className="font-medium text-[#5C4A3A]">R400</span>, no subscription, ever
                 </p>
                 <div className="flex flex-wrap gap-3">
                   <a href="/wishes/rsvpbloom" className="inline-block px-6 py-2.5 rounded-full text-sm font-medium text-white" style={{ background: '#7C8B68' }}>
-                    Get RSVPBloom — R400
+                    Get RSVPBloom, R400
                   </a>
                   <a href="/wishes/pay?product=rsvpbloom" className="inline-block px-6 py-2.5 rounded-full text-sm font-medium text-white" style={{ background: '#5C4A3A' }}>
-                    Pay now — R400
+                    Pay now, R400
                   </a>
                   <a href={WA_LINK} target="_blank" rel="noopener noreferrer" className="inline-block px-6 py-2.5 rounded-full text-sm font-medium border" style={{ borderColor: '#7C8B68', color: '#7C8B68' }}>
                     Ask a question
@@ -524,7 +520,7 @@ export default function WishesPage() {
             </p>
           </div>
           <p className="text-center text-sm mt-10 text-[#A8B89C]">
-            Flip-to-Invite Save-the-Date — <span className="line-through opacity-60">R250</span> free
+            Flip-to-Invite Save-the-Date: <span className="line-through opacity-60">R250</span> free
             for a limited time on all packages
           </p>
         </div>
@@ -537,7 +533,7 @@ export default function WishesPage() {
             <h2 className="text-2xl text-[#5C4A3A]" style={{ fontFamily: "'Cormorant Garamond', serif" }}>Optional extras</h2>
           </Reveal>
           <p className="text-center text-sm mb-14 max-w-lg mx-auto text-[#3A3A3A]/70">
-            Add any of these to any package — pick only what your wedding actually needs.
+            Add any of these to any package. Pick only what your wedding actually needs.
           </p>
           <div className="grid sm:grid-cols-2 gap-5">
             {extras.map((e, i) => (
@@ -616,7 +612,7 @@ export default function WishesPage() {
               A few of our favourites
             </h2>
             <p className="text-sm max-w-md mx-auto text-[#3A3A3A]/65">
-              Florists, venues, and boutiques we&apos;d personally recommend — added as we come
+              Florists, venues, and boutiques we&apos;d personally recommend, added as we come
               across people worth vouching for.
             </p>
           </Reveal>
@@ -668,7 +664,7 @@ export default function WishesPage() {
           <h2 className="text-3xl mb-3 text-white" style={{ fontFamily: "'Cormorant Garamond', serif" }}>
             Ready to make it official?
           </h2>
-          <p className="mb-9 text-white opacity-80">Tell me about your day — I&apos;ll take it from there.</p>
+          <p className="mb-9 text-white opacity-80">Tell me about your day and I&apos;ll take it from there.</p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a
 
@@ -676,7 +672,7 @@ export default function WishesPage() {
   className="px-8 py-4 rounded-full font-medium"
   style={{ background: '#FAF6F0', color: '#5C4A3A' }}
 >
-  Start Your Invitation
+  Start your invitation
 </a>
             <a
               href={EMAIL}

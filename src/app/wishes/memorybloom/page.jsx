@@ -140,7 +140,7 @@ export default function MemoryBloomPage() {
   const handleSubmit = async (e) => {
     e.preventDefault()
     setStatus('sending')
-    const payload = { ...form, enquiryType: 'photo-album-standalone', package: 'MemoryBloom — Launch Special (R350)' }
+    const payload = { ...form, enquiryType: 'photo-album-standalone', package: 'MemoryBloom: Launch Special (R350)' }
     try {
       await fetch(ENQUIRY_API_URL, {
         method: 'POST',
@@ -462,15 +462,18 @@ export default function MemoryBloomPage() {
           <Reveal delay={0.1}>
             <p className="text-xs text-[#3A3A3A]/60 max-w-sm mx-auto mb-8">
               The R350 add-on price for invitation bundles is a standing price, not part of the
-              launch special above — either way you get the full MemoryBloom experience.
+              launch special above. Either way you get the full MemoryBloom experience.
             </p>
             <a
               href="#order"
               className="inline-block px-10 py-4 rounded-full font-medium text-white shadow-lg"
               style={{ background: '#507F82' }}
             >
-              Create My MemoryBloom
+              Create my MemoryBloom
             </a>
+            <p className="text-sm text-[#3A3A3A]/70 mt-4">
+              Ready to pay? <a href="/wishes/pay?product=memorybloom" className="underline text-[#507F82]">Pay R350 now</a>
+            </p>
           </Reveal>
         </div>
       </section>

@@ -4,6 +4,37 @@
 // NEXT_PUBLIC_). Test keys start sk_test_, live keys sk_live_; the code is identical.
 
 import { ADDONS, PRODUCTS, cleanAddons, totalCents } from './pricing'
+import { ORDER_ENDPOINT } from './orders'
+
+// Puts a builder sale in the Dandelion Orders sheet as a Paid DW- order.
+// Needs WISHES_ORDERS_SECRET in Vercel (the same value the Orders sheet menu "Set Wishes Secret" shows).
+// Returns true when the sheet has it, so the caller can skip the old Enquiries post.
+async function recordInOrders(row, addons, reference, amountCents, origin) {
+  const secret = process.env.WISHES_ORDERS_SECRET
+  if (!secret) return false
+  try {
+    const res = await fetch(ORDER_ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({
+        action: 'wishesPaid', secret, reference, amountCents,
+        coupleNames: row.content?.coupleNames || '',
+        email: row.customer_email || '',
+        phone: row.content?.rsvpWaNumber || '',
+        weddingDate: row.content?.weddingDateLong || '',
+        addons,
+        liveUrl: `${origin}/wishes/${row.slug}`,
+        editUrl: `${origin}/wishes/edit/${row.edit_token}`,
+      }),
+      signal: AbortSignal.timeout(15000),
+    })
+    const json = await res.json().catch(() => ({}))
+    return json?.success === true
+  } catch (err) {
+    console.error('orders sheet record failed', err)
+    return false
+  }
+}
 
 const BASE = 'https://api.paystack.co'
 
@@ -47,6 +78,7 @@ export async function publishIfPaid(admin, reference, origin = '') {
 
   if (updated?.length) {
     const r = updated[0]
+    if (await recordInOrders(r, addons, reference, Number(d.amount), origin)) return { paid: true, addons }
     try {
       await fetch(ENQUIRY_API_URL, {
         method: 'POST',

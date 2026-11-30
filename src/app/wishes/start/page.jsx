@@ -56,7 +56,7 @@ const pricingSuites = [
   },
 ]
 
-const packages = ['Essential Suite — R880', 'Interactive Suite — R2,650', 'Bespoke Suite — R4,500+', "I'm not sure yet"]
+const packages = ['Essential Suite: R880', 'Interactive Suite: R2,650', 'Bespoke Suite: R4,500+', "I'm not sure yet"]
 
 const styles = [
   { label: 'Romantic & Soft', desc: 'Blush · Ivory · Delicate florals', image: '/images/wishes/styles/romantic-soft.jpg' },
@@ -281,7 +281,7 @@ export default function StartInvitation() {
             Tell me about your invitation
           </h1>
           <p className="text-sm text-[#3A3A3A]/70 max-w-md mx-auto">
-            A few quick questions — nothing here is final. This just gives me a starting point
+            A few quick questions. Nothing here is final. This just gives me a starting point
             before we talk properly.
           </p>
         </Reveal>
@@ -305,7 +305,7 @@ export default function StartInvitation() {
               <PackageCard
                 suite={s}
                 selected={form.package.startsWith(s.name)}
-                onChoose={() => choosePackage(`${s.name} — ${s.price}`)}
+                onChoose={() => choosePackage(`${s.name}: ${s.price}`)}
               />
             </Reveal>
           ))}
@@ -474,7 +474,7 @@ export default function StartInvitation() {
             </button>
             {status === 'error' && (
               <p className="text-sm text-center mt-4" style={{ color: '#8B4A4A' }}>
-                Something didn&apos;t go through — please{' '}
+                Something didn&apos;t go through. Please{' '}
                 <a href="https://wa.me/27728393087" className="underline">
                   WhatsApp me directly
                 </a>{' '}

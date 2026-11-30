@@ -142,7 +142,7 @@ export default function WeddingBloomPage() {
   const handleSubmit = async (e) => {
     e.preventDefault()
     setStatus('sending')
-    const payload = { ...form, enquiryType: 'wedding-bloom', package: 'The Wedding Bloom — R750' }
+    const payload = { ...form, enquiryType: 'wedding-bloom', package: 'The Wedding Bloom: R750' }
 
     try {
       await fetch(ENQUIRY_API_URL, {
@@ -262,11 +262,15 @@ export default function WeddingBloomPage() {
                 'Weekly reminder emails',
                 'Private, key-protected admin link',
               ]}
+              actions={[
+                { label: 'Pay now, R750', href: '/wishes/pay?product=weddingbloom', primary: true },
+                { label: 'Ask a question first', href: '#order' },
+              ]}
             />
           </Reveal>
           <Reveal delay={0.1}>
             <p className="text-sm text-[#3A3A3A]/70 leading-relaxed max-w-sm">
-              Built once, in Google Sheets you already know how to open — no new software to learn, no
+              Built once, in Google Sheets you already know how to open. No new software to learn, no
               subscription to cancel later. It stays in your own Google account, backed up the way your
               other documents already are.
             </p>

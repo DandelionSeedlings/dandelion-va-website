@@ -35,7 +35,22 @@ const alexBrush = Alex_Brush({
 export const metadata = {
   title: 'Dandelion Wishes | Hand-Designed Digital Wedding Invitations',
   description:
-    'Hand-designed digital wedding invitations with built-in RSVP, live guest tracking, map, and music. One payment per wedding — no subscriptions.',
+    'Hand-designed digital wedding invitations with built-in RSVP, live guest tracking, map and music. One payment per wedding, no subscriptions.',
+  openGraph: {
+    title: 'Dandelion Wishes | Digital wedding invitations',
+    description: 'One link for your guests with the RSVP, map, music and countdown. Hand-designed in Pretoria. One payment per wedding, no subscriptions.',
+    url: '/wishes',
+    siteName: 'Dandelion Wishes',
+    images: [{ url: '/images/wishes/full-lockup.png', width: 2000, height: 2000, alt: 'Dandelion Wishes' }],
+    type: 'website',
+    locale: 'en_ZA',
+  },
+  twitter: {
+    card: 'summary',
+    title: 'Dandelion Wishes | Digital wedding invitations',
+    description: 'One link for your guests with the RSVP, map, music and countdown. One payment per wedding, no subscriptions.',
+    images: ['/images/wishes/full-lockup.png'],
+  },
 }
 
 export default function WishesLayout({ children }) {
