@@ -7,22 +7,20 @@
 // ones from src/app/wishes/layout.jsx.
 
 export const metadata = {
-  title: 'MemoryBloom | Live Event Photo Gallery | Dandelion Wishes',
+  title: 'MemoryBloom | Live Guest Photo Album | Dandelion Wishes',
   description:
-    'Every photo tells part of the story. MemoryBloom brings them all together. One shared, live photo gallery for weddings, matric farewells, birthdays and more. Unlimited guest uploads, no app required, live for 30 days.',
+    'Guests scan one QR code and add their photos to a live album. At Theoné and Ra\'s wedding that was 458 photos in one place. No app needed. R350 launch special.',
   openGraph: {
-    title: 'MemoryBloom: Your event, live',
-    description:
-      'Guests scan a QR code, upload photos, and watch them appear on one shared live gallery. Unlimited uploads, no app required, live for 30 days.',
-    images: ['/images/wishes/party-album/hero-dancing.png'],
+    title: 'MemoryBloom: 458 photos from one wedding, in one album',
+    description: 'Guests scan one QR code and add their photos to a live album. No app needed.',
+    images: [{ url: '/images/wishes/memorybloom/theone-ra/signing.jpg', width: 1600, height: 1067, alt: 'Theoné and Ra signing at the head table' }],
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'MemoryBloom: Your event, live',
-    description:
-      'One shared, live photo gallery for your event. Guests scan, upload, and watch it fill up in real time.',
-    images: ['/images/wishes/party-album/hero-dancing.png'],
+    title: 'MemoryBloom: 458 photos from one wedding, in one album',
+    description: 'Guests scan one QR code and add their photos to a live album. No app needed.',
+    images: ['/images/wishes/memorybloom/theone-ra/signing.jpg'],
   },
 }
 
