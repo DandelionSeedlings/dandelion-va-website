@@ -2,9 +2,9 @@
 
 // src/app/wishes/memorybloom/page.jsx
 //
-// MemoryBloom, told through the first big live wedding: Theoné & Ra,
-// 21 November 2026 at Hein se Plaas. Every number on this page comes from
-// their album sheet (458 photos between 21 and 24 November 2026).
+// MemoryBloom sales page. The product leads; Theoné & Ra's wedding
+// (21 November 2026, Hein se Plaas) is the proof section further down.
+// Every number comes from their album sheet (458 photos, 21 to 24 November 2026).
 // Photos live in /public/images/wishes/memorybloom/theone-ra/ so the page
 // never depends on Google Drive. The QR code on their sign is blurred on
 // purpose: it opens the upload page of their real album.
@@ -14,8 +14,6 @@ import WishesFooter from '../../../components/wishes/WishesFooter'
 import Reveal from '../../../components/wishes/Reveal'
 
 const ENQUIRY_API_URL = 'https://script.google.com/macros/s/AKfycby9eYADuyLFGddnIoK83R_9hEzIwQtm5S2ZRe0lnc-OybRjo_S5ou0jvGeYuV6vGGJ9mw/exec'
-// Gallery page only. Never link their ?page=upload here.
-const ALBUM_URL = 'https://script.google.com/macros/s/AKfycbx1f7hCNjdXdyRM1pQoXoS78LwEH6eX7nBT9vBqnJeOhIgasngYfHp3LzGsnRYkQoxT/exec?page=gallery'
 const PAY_URL = '/wishes/pay?product=memorybloom'
 const WA_URL = 'https://wa.me/27728393087?text=' + encodeURIComponent('Hi Simoné, I have a question about MemoryBloom.')
 const IMG = '/images/wishes/memorybloom/theone-ra'
@@ -37,10 +35,17 @@ const byDay = [
 const TOTAL = byDay.reduce((s, d) => s + d.count, 0)
 const MAX = Math.max(...byDay.map((d) => d.count))
 
+const guestSteps = [
+  { title: 'Scan the code', desc: 'The sign sits on the tables or at the entrance. Their phone camera opens the album, no app to download.' },
+  { title: 'Pick their favourites', desc: 'Guests choose photos from their camera roll, as many as they like, on the night or days later.' },
+  { title: 'Watch them appear', desc: 'New photos show up on the live wall, so everyone can see the day through each other\u2019s eyes.' },
+  { title: 'You keep every one', desc: 'All the photos sit in one folder you can download in one go.' },
+]
+
 const steps = [
   { title: 'Tell me about your day', desc: 'Your names, the date and your colours. Weddings, matric farewells, birthdays and work functions all work the same way.' },
-  { title: 'I set up your album and sign', desc: 'Your own album with a live photo wall, and a print-ready QR sign styled to match, like the one Theoné and Ra had.' },
-  { title: 'Guests scan and share', desc: 'They scan the code with their phone camera and pick photos. No app, no account, no group chats.' },
+  { title: 'I set up your album and sign', desc: 'Your own album with a live photo wall, and a print-ready QR sign styled to match your colours.' },
+  { title: 'You print the sign', desc: 'Put it on the tables or at the entrance. That is all the setup your guests need.' },
   { title: 'Keep every photo', desc: 'Approve photos before they show on the wall if you like, and download the lot from your album folder afterwards.' },
 ]
 
@@ -56,7 +61,7 @@ const included = [
 
 const faqs = [
   { q: 'Do guests need an app or an account?', a: 'No. They scan the QR code with their phone camera and the album opens in their browser.' },
-  { q: 'Can guests add more than one photo?', a: 'Yes, as many as they like, during the event and afterwards. Most of Theoné and Ra’s photos came in the day after the wedding.' },
+  { q: 'Can guests add more than one photo?', a: 'Yes, as many as they like, during the event and afterwards. At Theoné’s wedding most photos came in the day after.' },
   { q: 'What if the venue has bad signal?', a: 'Photos are made smaller on the guest’s phone before they upload, so they go through quickly even when everyone is on the same tower.' },
   { q: 'Can I choose which photos show on the wall?', a: 'Yes. Your private admin page has an approve-first setting, so nothing shows until you say so. You can also leave it open.' },
   { q: 'How do I get all the photos afterwards?', a: 'Every photo is saved in one Google Drive folder. Your admin page has a link to it, and Drive downloads the whole folder in one go.' },
@@ -73,6 +78,34 @@ function Photo({ src, alt, className = '', pos = 'center' }) {
     <div className={`overflow-hidden rounded-xl bg-[#EFE8DD] ${className}`}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src={src} alt={alt} loading="lazy" className="w-full h-full object-cover" style={{ objectPosition: pos }} />
+    </div>
+  )
+}
+
+function PhonePreview() {
+  const wall = ['signing', 'cake', 'ring-bearer', 'cookie', 'desserts', 'ring-bearer-sit', 'table', 'log', 'ring-bearer-bride']
+  return (
+    <div className="relative mx-auto w-full max-w-[420px] h-[560px]">
+      <div className="absolute right-0 top-0 w-[290px] rounded-[40px] border-[10px] border-[#2E2A26] bg-[#FAF6F0] overflow-hidden shadow-[0_20px_40px_-20px_rgba(46,42,38,0.35)]">
+        <div className="px-4 pt-5 pb-3 text-center border-b border-[#E5DED2]">
+          <p className="text-xl leading-tight" style={{ ...SERIF, color: INK }}>Live wall</p>
+          <p className="text-[11px] text-[#3A3A3A]/55 mt-0.5 tabular-nums">458 photos</p>
+        </div>
+        <div className="grid grid-cols-3 gap-1 p-1">
+          {wall.map((n) => (
+            <div key={n} className="aspect-square overflow-hidden bg-[#EFE8DD]">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={`${IMG}/${n}.jpg`} alt="" className="w-full h-full object-cover" />
+            </div>
+          ))}
+        </div>
+        <div className="p-3">
+          <span className="flex items-center justify-center h-11 rounded-lg text-white text-sm" style={{ background: SAGE }}>Add your photos</span>
+        </div>
+      </div>
+      <div className="absolute left-0 bottom-0 w-[150px] rotate-[-4deg]">
+        <Photo src={`${IMG}/qr-sign.jpg`} alt="" className="aspect-[707/1000] shadow-[0_12px_24px_-12px_rgba(46,42,38,0.4)] border border-[#E5DED2]" />
+      </div>
     </div>
   )
 }
@@ -136,102 +169,92 @@ export default function MemoryBloomPage() {
       <WishesNav />
       <main id="main">
 
-        {/* Hero: the real wedding */}
-        <section className="max-w-6xl mx-auto px-6 pt-28 pb-16 grid lg:grid-cols-[1.05fr_0.95fr] gap-10 lg:gap-14 items-center">
+        {/* Hero: the product */}
+        <section className="max-w-6xl mx-auto px-6 pt-28 pb-20 grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
           <Reveal>
-            <p className="text-sm text-[#8B7355] mb-4">MemoryBloom, the live guest photo album</p>
+            <p className="text-sm text-[#8B7355] mb-4">MemoryBloom by Dandelion Wishes</p>
             <h1 className="text-5xl sm:text-6xl leading-[1.05] mb-6" style={{ ...SERIF, color: INK }}>
-              458 photos from one wedding, all in one album
+              Every guest&apos;s photos, in one album
             </h1>
             <p className="text-lg leading-relaxed text-[#3A3A3A]/80 mb-8 max-w-xl">
-              At my daughter Theoné&apos;s wedding to Ra, guests scanned one QR code and added their photos to a live album.
-              No app, no group chats, and every photo in one place.
+              Guests scan one QR code at your event and add photos straight from their phones. No app, no account and no
+              chasing people on WhatsApp afterwards. Every photo shows up on a live wall and lands in one folder for you.
             </p>
             <div className="flex flex-wrap gap-3 mb-5">
               <a href={PAY_URL} className={btnPrimary}>Order MemoryBloom, R350</a>
-              <a href={ALBUM_URL} target="_blank" rel="noopener noreferrer" className={btnQuiet}>See their album</a>
+              <a href="#how" className={btnQuiet}>See how it works</a>
             </div>
             <p className="text-sm text-[#3A3A3A]/60">Launch special, usually R750. One payment, no subscription.</p>
           </Reveal>
           <Reveal delay={0.08}>
-            <div className="relative">
-              <Photo src={`${IMG}/log.jpg`} alt="Theoné and Ra on a fallen tree at Hein se Plaas" className="aspect-[4/3] lg:aspect-[5/6]" pos="50% 60%" />
-              <p className="absolute left-4 bottom-4 text-xs text-white bg-black/45 rounded-md px-2.5 py-1.5">Theoné and Ra, 21 November 2026, Hein se Plaas</p>
-            </div>
+            <PhonePreview />
           </Reveal>
         </section>
 
-        {/* How it went: their sign and the numbers */}
-        <section id="demo" className="bg-[#F3ECE3] py-20 px-6">
-          <div className="max-w-6xl mx-auto grid lg:grid-cols-[0.8fr_1.2fr] gap-10 items-start">
-            <Reveal>
-              <h2 className="text-4xl mb-4" style={{ ...SERIF, color: INK }}>One sign did the work</h2>
-              <p className="leading-relaxed text-[#3A3A3A]/80 mb-6">
-                This is the sign the guests saw. Scan the code, choose your favourite photos, watch them appear on the live wall.
-                That was all anyone needed to know.
-              </p>
-              <div className="max-w-[280px]">
-                <Photo src={`${IMG}/qr-sign.jpg`} alt="Theoné and Ra's MemoryBloom sign: share your photos with us" className="aspect-[707/1000] shadow-sm" />
-                <p className="text-xs text-[#3A3A3A]/50 mt-2">The code is blurred here so their album stays theirs.</p>
+        {/* How it works */}
+        <section id="how" className="bg-[#F3ECE3] py-20 px-6">
+          <div className="max-w-6xl mx-auto grid lg:grid-cols-[1.2fr_0.8fr] gap-12 items-start">
+            <div>
+              <Reveal><h2 className="text-4xl mb-10" style={{ ...SERIF, color: INK }}>How it works for your guests</h2></Reveal>
+              <ol className="space-y-7">
+                {guestSteps.map((st, i) => (
+                  <li key={st.title} className="grid grid-cols-[32px_1fr] gap-4">
+                    <span className="text-2xl tabular-nums leading-none pt-0.5" style={{ ...SERIF, color: BLUSH }}>{i + 1}</span>
+                    <span>
+                      <span className="block text-lg text-[#2E2A26] mb-1">{st.title}</span>
+                      <span className="block text-sm leading-relaxed text-[#3A3A3A]/70">{st.desc}</span>
+                    </span>
+                  </li>
+                ))}
+              </ol>
+            </div>
+            <Reveal delay={0.08}>
+              <div className="max-w-[300px] mx-auto lg:ml-auto">
+                <Photo src={`${IMG}/qr-sign.jpg`} alt="A MemoryBloom table sign: share your photos with us" className="aspect-[707/1000] shadow-sm" />
+                <p className="text-sm text-[#3A3A3A]/65 mt-3">You get a printable sign like this one, styled to match your day. The code here is blurred.</p>
               </div>
             </Reveal>
-            <Reveal delay={0.08}>
-              <DayChart />
-            </Reveal>
           </div>
         </section>
 
-        {/* A few of the 458 */}
+        {/* What I do for you */}
         <section className="py-20 px-6">
           <div className="max-w-6xl mx-auto">
-            <Reveal className="flex flex-wrap items-end justify-between gap-4 mb-8">
-              <h2 className="text-4xl" style={{ ...SERIF, color: INK }}>A few of the 458</h2>
-              <a href={ALBUM_URL} target="_blank" rel="noopener noreferrer" className="text-sm underline text-[#7C8B68]">Open the whole album</a>
-            </Reveal>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-              <Photo src={`${IMG}/signing.jpg`} alt="Signing at the head table under the arch" className="col-span-2 aspect-[3/2]" />
-              <Photo src={`${IMG}/cake.jpg`} alt="The naked cake with cupcakes" className="row-span-2 aspect-[1/2] md:aspect-auto" />
-              <Photo src={`${IMG}/cookie.jpg`} alt="A heart cookie on a hessian napkin" className="row-span-2 aspect-[1/2] md:aspect-auto" />
-              <Photo src={`${IMG}/desserts.jpg`} alt="The dessert table with roses" className="aspect-square" pos="50% 30%" />
-              <Photo src={`${IMG}/table.jpg`} alt="The chapel table with candles" className="aspect-square" pos="50% 60%" />
-            </div>
-          </div>
-        </section>
-
-        {/* The ring bearer */}
-        <section className="bg-white border-y border-[#E5DED2] py-20 px-6">
-          <div className="max-w-6xl mx-auto grid md:grid-cols-[1fr_1fr] gap-10 items-center">
-            <div className="grid grid-cols-2 gap-3 order-2 md:order-1">
-              <Photo src={`${IMG}/ring-bearer.jpg`} alt="The ring bearer in his tuxedo vest" className="row-span-2" pos="50% 40%" />
-              <Photo src={`${IMG}/ring-bearer-bride.jpg`} alt="The ring bearer looking up at Theoné" className="aspect-[3/4]" pos="50% 65%" />
-              <Photo src={`${IMG}/ring-bearer-sit.jpg`} alt="Theoné sitting on the lawn with the ring bearer" className="aspect-[4/3]" />
-            </div>
-            <Reveal className="order-1 md:order-2">
-              <h2 className="text-4xl mb-4" style={{ ...SERIF, color: INK }}>The ring bearer had four legs</h2>
-              <p className="leading-relaxed text-[#3A3A3A]/80 mb-4">
-                Their dog carried the rings, and he was the biggest moment of the day. Without an album, the photos of him
-                would have stayed on lots of different phones.
-              </p>
-              <p className="leading-relaxed text-[#3A3A3A]/80">
-                Now they sit in one album, next to the cake, the signing and the dance floor.
-              </p>
-            </Reveal>
-          </div>
-        </section>
-
-        {/* How it works for your event */}
-        <section className="py-20 px-6">
-          <div className="max-w-6xl mx-auto">
-            <Reveal><h2 className="text-4xl mb-10" style={{ ...SERIF, color: INK }}>How it works for your event</h2></Reveal>
+            <Reveal><h2 className="text-4xl mb-10" style={{ ...SERIF, color: INK }}>What I set up for you</h2></Reveal>
             <ol className="grid sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-8">
-              {steps.map((s, i) => (
-                <li key={s.title} className="border-t border-[#2E2A26]/15 pt-4">
+              {steps.map((st, i) => (
+                <li key={st.title} className="border-t border-[#2E2A26]/15 pt-4">
                   <span className="text-sm tabular-nums" style={{ color: BLUSH }}>{i + 1}</span>
-                  <p className="text-lg mt-1 mb-2 text-[#2E2A26]">{s.title}</p>
-                  <p className="text-sm leading-relaxed text-[#3A3A3A]/70">{s.desc}</p>
+                  <p className="text-lg mt-1 mb-2 text-[#2E2A26]">{st.title}</p>
+                  <p className="text-sm leading-relaxed text-[#3A3A3A]/70">{st.desc}</p>
                 </li>
               ))}
             </ol>
+          </div>
+        </section>
+
+        {/* Proof: a real wedding */}
+        <section id="demo" className="bg-white border-y border-[#E5DED2] py-20 px-6">
+          <div className="max-w-6xl mx-auto grid lg:grid-cols-2 gap-12 items-start">
+            <div>
+              <Reveal>
+                <h2 className="text-4xl mb-4" style={{ ...SERIF, color: INK }}>Tried at a real wedding</h2>
+                <p className="leading-relaxed text-[#3A3A3A]/80 mb-8">
+                  The first big MemoryBloom wedding was my daughter Theoné&apos;s, at Hein se Plaas on 21 November 2026.
+                  This is how the photos came in.
+                </p>
+              </Reveal>
+              <Reveal delay={0.05}><DayChart /></Reveal>
+            </div>
+            <Reveal delay={0.08}>
+              <div className="grid grid-cols-3 gap-3">
+                <Photo src={`${IMG}/signing.jpg`} alt="Signing at the head table" className="col-span-2 aspect-[3/2]" />
+                <Photo src={`${IMG}/ring-bearer.jpg`} alt="The ring bearer in his tuxedo vest" className="row-span-2" pos="50% 40%" />
+                <Photo src={`${IMG}/cake.jpg`} alt="The cake with cupcakes" className="aspect-square" pos="50% 35%" />
+                <Photo src={`${IMG}/cookie.jpg`} alt="A heart cookie on a hessian napkin" className="aspect-square" pos="50% 55%" />
+              </div>
+              <p className="text-sm text-[#3A3A3A]/65 mt-3">A few of the 458. The ring bearer, their dog, made it into plenty of them.</p>
+            </Reveal>
           </div>
         </section>
 
