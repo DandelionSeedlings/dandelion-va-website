@@ -9,7 +9,7 @@ import {
   FaCalendarAlt, FaBullhorn, FaTshirt, FaClock,
   FaBuilding, FaCogs, FaReceipt, FaArrowRight,
   FaBalanceScale, FaMoneyBillWave, FaCalculator,
-  FaTag, FaPercentage, FaBookOpen, FaWallet, FaSchool
+  FaTag, FaPercentage, FaBookOpen, FaWallet, FaSchool, FaBaby
 } from 'react-icons/fa';
 
 const ORDER_FORM_URL = '/order';
@@ -38,6 +38,7 @@ const productVisuals = {
   availability: { img: '/images/availability/dashboard.webp', tint: '#E1ECEF' },
   'mini-cash-up': { img: '/images/mini-cash-up/dashboard.webp', tint: '#E0F2EE' },
   'trackability': { img: '/images/trackability/dashboard.webp', tint: '#E8EEF8' },
+  expectability: { img: '/images/expectability/card.webp', tint: '#FDEBF3' },
   'schoolability': { img: '/images/schoolability/dashboard.webp', tint: '#F6EED8' },
   orderability: { img: '/images/orderability/card.webp', tint: '#E6EFE9' },
   profitability: { img: '/images/profitability/dashboard.webp', tint: '#E3F1E6' },
@@ -74,6 +75,15 @@ const productCategories = [
     bgColor: 'bg-navy-900',
     borderColor: 'border-gold/30',
     products: ['schoolability', 'aceiq']
+  },
+  {
+    id: 'family',
+    title: 'Home and family',
+    icon: FaBaby,
+    color: 'text-gold',
+    bgColor: 'bg-navy-900',
+    borderColor: 'border-gold/30',
+    products: ['expectability']
   },
   {
     id: 'inventory',
@@ -343,6 +353,23 @@ const products = [
     orderUrl: 'https://script.google.com/macros/s/AKfycbwvyLaypTc0yWj5xcAIw0PmtngDvE2B4REgkzJr1u6nFcJIJ8Zz8o68RxNWRaI9gVyt/exec',
     features: ['Visual proofing', 'Supplier directory', 'Markup calculator', 'Order tracking'],
     category: 'growth-branding'
+  },
+  {
+    id: 'expectability',
+    name: 'Expectability',
+    subtitle: 'Pregnancy Tracker',
+    price: 299,
+    priceLabel: 'R299',
+    description: 'A gentle pregnancy tracker you open from a private link on your phone. Exact weeks and days, baby size, weekly notes, appointments with calendar reminders and a place for scans, in soft pastel colours.',
+    tagline: 'Your pregnancy, one gentle page at a time.',
+    icon: FaBaby,
+    color: 'from-pink-300 to-rose-400',
+    badge: 'NEW',
+    badgeColor: 'bg-pink-400',
+    available: true,
+    orderUrl: '/expectability',
+    features: ['Exact weeks and days', 'Baby size and weekly notes', 'Appointments with calendar reminders', 'Pink, blue or neutral theme'],
+    category: 'family'
   },
   {
     id: 'trackability',
