@@ -1,0 +1,5 @@
+{
+  "crons": [
+    { "path": "/api/wishes/keep-alive", "schedule": "17 4 * * *" }
+  ]
+}
