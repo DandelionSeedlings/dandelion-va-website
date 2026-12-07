@@ -5,7 +5,7 @@
 const html = `
 <div class="ex">
 <style>
-.ex{--ink:#3F3347;--muted:#6B5F73;--pink:#F7C6DA;--pink-s:#FDEBF3;--pink-d:#94486D;--deep:#6E2B4C;--blue:#BFD9F5;--blue-s:#EEF5FD;--blue-d:#46729F;--sand:#EAD9C0;--sand-s:#FBF7F1;--line:#F0E4EA;--bg:#FFF9FB;font-family:var(--font-inter),Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.65;-webkit-font-smoothing:antialiased;margin:0}
+.ex{--ink:#3F3347;--muted:#6B5F73;--pink:#80DC72;--pink-s:#F1FBEE;--pink-d:#3B7A31;--deep:#1E3B19;--blue:#E3CBFA;--blue-s:#F6EFFE;--blue-d:#7040A3;--sand:#FCF690;--sand-s:#FFFDE6;--line:#E4EEDF;--bg:#FBFEF9;font-family:var(--font-inter),Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.65;-webkit-font-smoothing:antialiased;margin:0}
 .ex *{box-sizing:border-box}
 .ex a{color:inherit}
 .ex img{max-width:100%;height:auto;display:block}
@@ -33,7 +33,7 @@ const html = `
 .ex .btn-line{border:2px solid var(--pink);color:var(--deep);background:#fff}
 .ex .btn:active{transform:scale(.97);transition:transform 100ms ease-out}
 .ex .fine{font-size:14px;color:var(--muted);margin-top:16px}
-.ex .phone{background:#fff;border-radius:34px;border:1px solid var(--line);box-shadow:0 30px 60px -28px rgba(110,43,76,.35);padding:10px;max-width:300px;margin:0 auto}
+.ex .phone{background:#fff;border-radius:34px;border:1px solid var(--line);box-shadow:0 30px 60px -28px rgba(30,59,25,.30);padding:10px;max-width:300px;margin:0 auto}
 .ex .phone img{border-radius:26px;width:100%}
 .ex .shots{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 4px 20px;margin-top:8px}
 .ex .shot{flex:0 0 min(250px,70vw);scroll-snap-align:start;text-align:center}
@@ -41,7 +41,7 @@ const html = `
 .ex .shot .phone img{border-radius:21px}
 .ex .shot span{font-size:14px;color:var(--muted);font-weight:600}
 .ex .vid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:40px;align-items:center}
-.ex .vid video{width:100%;max-width:300px;margin:0 auto;display:block;border-radius:26px;border:1px solid var(--line);background:#fff;box-shadow:0 30px 60px -28px rgba(110,43,76,.35)}
+.ex .vid video{width:100%;max-width:300px;margin:0 auto;display:block;border-radius:26px;border:1px solid var(--line);background:#fff;box-shadow:0 30px 60px -28px rgba(30,59,25,.30)}
 .ex section{padding:68px 0}
 .ex .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .ex .card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px}
@@ -100,7 +100,7 @@ const html = `
     </div>
     <p class="fine">R299 once off. No subscription. Expectability is a planning tool and does not give medical advice. Always speak to your doctor or midwife about your pregnancy.</p>
   </div>
-  <div class="phone"><img src="/images/expectability/hero-today.webp" alt="The Expectability Today page on a phone, showing 9 weeks, the baby size and a soft pink theme" width="780" height="1688" loading="eager"></div>
+  <div class="phone"><img src="/images/expectability/hero-today.webp" alt="The Expectability Today page on a phone, showing 31 weeks, the baby size and a soft neutral theme" width="780" height="1688" loading="eager"></div>
 </div></div>
 
 <section id="inside"><div class="wrap">
