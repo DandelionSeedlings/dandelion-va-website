@@ -34,7 +34,7 @@ const productVisuals = {
   payability: { img: '/images/payability/invoices.webp', tint: '#F3EBD6' },
   budgetability: { img: '/images/budgetability/dashboard.webp', tint: '#E4EEF8' },
   aceiq: { img: '/images/aceiq/dashboard.webp', tint: '#ECE7F8' },
-  'aceiq-junior': { img: '/images/aceiq-junior/spelling-colours.webp', tint: '#FBF1DC' },
+  'aceiq-junior': { img: '/images/aceiq-junior/dashboard.webp', tint: '#FBF1DC' },
   scalability: { img: '/images/scalability/dashboard.webp', tint: '#E8E4D8' },
   availability: { img: '/images/availability/dashboard.webp', tint: '#E1ECEF' },
   'mini-cash-up': { img: '/images/mini-cash-up/dashboard.webp', tint: '#E0F2EE' },

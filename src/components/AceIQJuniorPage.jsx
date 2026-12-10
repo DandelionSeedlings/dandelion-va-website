@@ -36,6 +36,8 @@ const CSS = `.aj{--navy:#0a1628;--navy2:#0f1d33;--gold:#C9A227;--cream:#F5F1E8;-
 .aj .hero .shotframe{border-color:transparent;border-top-color:var(--gold);box-shadow:0 30px 60px -20px rgba(0,0,0,.55)}
 .aj .shotframe img{display:block;width:100%;height:auto}
 .aj .shotframe.phone{border-radius:22px}
+.aj .watch{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:56px;align-items:center}
+.aj .watch video{display:block;width:100%;height:auto;border-radius:22px;background:#0f172a;box-shadow:0 24px 50px -24px rgba(15,23,42,.45)}
 .aj .shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:18px;align-items:start}
 .aj .shots.p3{grid-template-columns:minmax(0,1.5fr) minmax(0,.55fr) minmax(0,.55fr)}
 .aj .shotnote{font-size:13px;color:var(--muted);margin:14px 0 0}
@@ -88,6 +90,8 @@ const CSS = `.aj{--navy:#0a1628;--navy2:#0f1d33;--gold:#C9A227;--cream:#F5F1E8;-
 .aj .btn:active{transform:scale(.97);transition:transform 100ms ease-out}
 @media (max-width:860px){
 .aj .hero .grid,.aj .cards,.aj .tools,.aj .feat,.aj .shots,.aj .shots.p3{grid-template-columns:minmax(0,1fr)}
+.aj .watch{grid-template-columns:minmax(0,1fr);gap:28px}
+.aj .watch video{max-width:300px;margin:0 auto}
 .aj section{padding:52px 0}
 .aj .hero{padding:44px 0 56px}
 .aj .shots .shotframe.phone{max-width:280px;margin:0 auto}
@@ -115,7 +119,7 @@ const BODY = `<header class="top"><div class="wrap">
     <p class="fine">One payment. No subscription. 72 hour demo included. Make your own copy of the demo sheet, then start the demo with the key JNR-DEMO-2026.</p>
     <p class="fine"><b>Best for</b> parents and teachers of learners in Grade R to Grade 3. Older learners can use <a href="/aceiq">AceIQ</a>.</p>
   </div>
-  <div class="shotframe"><img src="/images/aceiq-junior/spelling-colours.webp" alt="AceIQ Junior showing the spelling words ship, chat, frog, sand and the, with vowels in blue, single consonants in orange and sound units like sh and ch in violet with an underline" width="800" height="600" fetchpriority="high"></div>
+  <div class="shotframe"><img src="/images/aceiq-junior/dashboard.webp" alt="The AceIQ Junior dashboard showing stars earned, a 7 day activity chart, spelling words known and words that need another go" width="800" height="600" fetchpriority="high"></div>
 </div></div>
 
 <section><div class="wrap">
@@ -137,14 +141,24 @@ const BODY = `<header class="top"><div class="wrap">
     <div class="tool c3"><h3>Maths sheets</h3><p>Fresh number sheets every time, with an answer page. Plus, minus, times and sharing, with the times tables 1 to 12 chosen by you.</p></div>
     <div class="tool c4"><h3>Money, time and pre-writing</h3><p>Money and time worksheets, and pre-writing pattern sheets such as lines and zigzags to follow with a pencil.</p></div>
     <div class="tool c5"><h3>Flashcards</h3><p>Decks for spelling words, the alphabet, numbers, number combinations, halves and quarters, shapes, measuring, tally marks, days and months, number names, ordinals, money, time and more.</p></div>
-    <div class="tool c6"><h3>Stars, tests and a progress report</h3><p>Stars, confetti and stickers for right answers and a friendly face to try again. Practice tests and a progress report to see how your learner is doing.</p></div>
+    <div class="tool c6"><h3>A dashboard and progress report</h3><p>Stars, confetti and stickers for right answers and a friendly face to try again. The dashboard shows stars, days practised and which words are known, and the progress report has the detail.</p></div>
   </div>
 </div></section>
 
 <section><div class="wrap">
+  <div class="watch">
+    <div>
+      <h2>Watch it in 26 seconds</h2>
+      <p class="sub">From the dashboard to the printable sheets. This is the real app, shown with a sample learner.</p>
+    </div>
+    <video controls playsinline preload="metadata" poster="/images/aceiq-junior/reel-poster.webp" aria-label="A 26 second walkthrough of AceIQ Junior"><source src="/videos/aceiq-junior-reel.mp4" type="video/mp4"></video>
+  </div>
+</div></section>
+<section><div class="wrap">
   <h2>See it working</h2>
   <p class="sub">Tap through the screens your learner will use.</p>
   <div class="shots">
+    <div class="shotframe"><img src="/images/aceiq-junior/spelling-colours.webp" alt="Spelling words ship, chat, frog, sand and the, with vowels in blue, single consonants in orange and sound units like sh and ch in violet with an underline" width="800" height="600" loading="lazy"></div>
     <div class="shotframe"><img src="/images/aceiq-junior/spelling-practice.webp" alt="A printable spelling practice sheet with the word, a dotted tracing copy and lines to write on" width="800" height="600" loading="lazy"></div>
     <div class="shotframe"><img src="/images/aceiq-junior/flashcard-card.webp" alt="A flashcard showing a circle with one quarter coloured and the question which part is coloured" width="800" height="600" loading="lazy"></div>
     <div class="shotframe"><img src="/images/aceiq-junior/math-sheet.webp" alt="A maths sheet of number combinations with answer boxes, in Afrikaans" width="800" height="600" loading="lazy"></div>
