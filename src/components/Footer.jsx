@@ -42,6 +42,7 @@ const COLUMNS = [
       ['Use with Claude', '/claude'],
       ['CV Builder', '/cv'],
       ['AceIQ for students', '/aceiq'],
+      ['AceIQ Junior for Grade R to 3', '/aceiq-junior'],
       ['Expectability for mums-to-be', '/expectability'],
     ],
   },

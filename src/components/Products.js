@@ -34,6 +34,7 @@ const productVisuals = {
   payability: { img: '/images/payability/invoices.webp', tint: '#F3EBD6' },
   budgetability: { img: '/images/budgetability/dashboard.webp', tint: '#E4EEF8' },
   aceiq: { img: '/images/aceiq/dashboard.webp', tint: '#ECE7F8' },
+  'aceiq-junior': { img: '/images/aceiq-junior/spelling-colours.webp', tint: '#FBF1DC' },
   scalability: { img: '/images/scalability/dashboard.webp', tint: '#E8E4D8' },
   availability: { img: '/images/availability/dashboard.webp', tint: '#E1ECEF' },
   'mini-cash-up': { img: '/images/mini-cash-up/dashboard.webp', tint: '#E0F2EE' },
@@ -74,7 +75,7 @@ const productCategories = [
     color: 'text-gold',
     bgColor: 'bg-navy-900',
     borderColor: 'border-gold/30',
-    products: ['schoolability', 'aceiq']
+    products: ['schoolability', 'aceiq', 'aceiq-junior']
   },
   {
     id: 'family',
@@ -267,6 +268,23 @@ const products = [
     available: true,
     orderUrl: '/aceiq',
     features: ['Summaries, flashcards, mind maps', 'Practice tests', 'Exam timetable and progress report', 'English and Afrikaans'],
+    category: 'learning'
+  },
+  {
+    id: 'aceiq-junior',
+    name: 'AceIQ Junior',
+    subtitle: 'Grade R to 3',
+    price: 499,
+    priceLabel: 'R499',
+    description: 'Colour coded spelling words, printable practice sheets, maths sheets with answer pages and flashcards for Grade R to 3, in English or Afrikaans. No AI, and it stays in your own Google Sheet.',
+    tagline: 'Spelling, maths and flashcards for little learners.',
+    icon: FaBookOpen,
+    color: 'from-amber-500 to-orange-600',
+    badge: 'NEW',
+    badgeColor: 'bg-amber-500',
+    available: true,
+    orderUrl: '/aceiq-junior',
+    features: ['Colour coded spelling', 'Practice and maths sheets', 'Flashcards with stars', 'English and Afrikaans'],
     category: 'learning'
   },
   {
