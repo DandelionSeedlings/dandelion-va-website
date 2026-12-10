@@ -28,8 +28,17 @@ const COLUMNS = [
       ['Scalability', '/scalability'],
       ['Visibility', '/visibility'],
       ['TrackAbility', '/trackability'],
-      ['SchoolAbility', '/schoolability'],
       ['Availability', '/availability'],
+    ],
+  },
+  {
+    title: 'Learning and family',
+    links: [
+      ['SchoolAbility', '/schoolability'],
+      ['AceIQ for students', '/aceiq'],
+      ['AceIQ Junior, Grade R to 3', '/aceiq-junior'],
+      ['Expectability for mums-to-be', '/expectability'],
+      ['CV Builder', '/cv'],
     ],
   },
   {
@@ -40,10 +49,6 @@ const COLUMNS = [
       ['Adaptability setup', '/adaptability'],
       ['App Setup Guide', '/setup-guide'],
       ['Use with Claude', '/claude'],
-      ['CV Builder', '/cv'],
-      ['AceIQ for students', '/aceiq'],
-      ['AceIQ Junior for Grade R to 3', '/aceiq-junior'],
-      ['Expectability for mums-to-be', '/expectability'],
     ],
   },
   {
@@ -98,7 +103,7 @@ export default function Footer() {
         </div>
 
         {/* Links */}
-        <div className="grid grid-cols-2 gap-x-6 gap-y-10 py-14 lg:grid-cols-6">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 py-14 lg:grid-cols-7">
           <div className="col-span-2">
             <Link href="/" className="mb-5 flex items-center gap-2.5" aria-label="Dandelion Creations home">
               <img src="/images/logo-icon.png" alt="" width="32" height="32" className="h-8 w-8 object-contain" />

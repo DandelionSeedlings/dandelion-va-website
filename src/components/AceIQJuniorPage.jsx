@@ -106,8 +106,8 @@ const BODY = `<header class="top"><div class="wrap">
 <div class="hero"><div class="wrap grid">
   <div>
     <p class="ml">Grade R to 3, English and Afrikaans</p>
-    <h1>Spelling, maths and flashcards for little learners, with no AI.</h1>
-    <p class="lead">Add this week's spelling words and see them coloured by sound. Print practice sheets with tracing and guide lines. Make fresh maths sheets with answer pages. Practise with flashcards and earn stars. All in your own Google Sheet.</p>
+    <h1>Every spelling word, coloured by its sounds.</h1>
+    <p class="lead">Little learners can see how a word is built: vowels in blue, single consonants in orange, sounds like sh and ch together in violet. Add this week's words, print practice sheets, make fresh maths sheets and play flashcards for stars. All in your own Google Sheet.</p>
     <div class="btns">
       <a class="btn btn-gold" href="/order?product=aceiq-junior">Get AceIQ Junior, R499</a>
       ${demoBtn}
@@ -122,7 +122,7 @@ const BODY = `<header class="top"><div class="wrap">
   <h2>Little learners need things to be simple.</h2>
   <p class="sub">Weekly spelling lists, times tables and counting practice take time to prepare. AceIQ Junior does the preparing, so you can sit down and practise.</p>
   <div class="cards">
-    <div class="card"><h3>No AI, no AI key</h3><p>Everything is built in. There is nothing to connect and nothing that can say something unexpected to your child.</p></div>
+    <div class="card"><h3>Ready in minutes</h3><p>Make your copy, add your learner and this week's words, and you can print the first practice sheet. A step by step setup guide comes with it.</p></div>
     <div class="card"><h3>Your learner stays private</h3><p>The learner, the spelling words and the results stay in your own Google Sheet. Dandelion Creations does not receive them.</p></div>
     <div class="card"><h3>You choose what is taught</h3><p>Parents and teachers choose the grade, the times tables and which letter colours to switch on, to match what the class is doing.</p></div>
   </div>
@@ -191,7 +191,7 @@ const BODY = `<header class="top"><div class="wrap">
 
 <section><div class="wrap">
   <h2>Questions</h2>
-  <details><summary>Does it use AI?</summary><p>No. AceIQ Junior has no AI and needs no AI key.</p></details>
+  <details><summary>What do I need to use it?</summary><p>A free Google account. There is nothing to install.</p></details>
   <details><summary>How does the demo work?</summary><p>Make a copy of the demo sheet, then start the 72 hour demo with the key JNR-DEMO-2026. The demo can be used once per Google account.</p></details>
   <details><summary>Where is my learner's information kept?</summary><p>In your own Google Sheet. Dandelion Creations does not receive it.</p></details>
   <details><summary>Which grades is it for?</summary><p>Grade R to Grade 3. For Grade 1 to Grade 12 study notes, see AceIQ.</p></details>
@@ -209,7 +209,7 @@ const BODY = `<header class="top"><div class="wrap">
 
 const LD = [{
   '@context': 'https://schema.org', '@type': 'Product', name: 'AceIQ Junior',
-  description: 'Spelling, maths and flashcards for Grade R to 3, in English and Afrikaans. No AI. Runs in your own Google Sheet.',
+  description: 'Spelling, maths and flashcards for Grade R to 3, in English and Afrikaans. Runs in your own Google Sheet.',
   brand: { '@type': 'Brand', name: 'Dandelion Creations' },
   offers: { '@type': 'Offer', priceCurrency: 'ZAR', price: '499', availability: 'https://schema.org/InStock', url: 'https://dandelioncreations.co.za/aceiq-junior' },
 }]

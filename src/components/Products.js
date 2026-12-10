@@ -276,7 +276,7 @@ const products = [
     subtitle: 'Grade R to 3',
     price: 499,
     priceLabel: 'R499',
-    description: 'Colour coded spelling words, printable practice sheets, maths sheets with answer pages and flashcards for Grade R to 3, in English or Afrikaans. No AI, and it stays in your own Google Sheet.',
+    description: 'Colour coded spelling words, printable practice sheets, maths sheets with answer pages and flashcards for Grade R to 3, in English or Afrikaans. It stays in your own Google Sheet.',
     tagline: 'Spelling, maths and flashcards for little learners.',
     icon: FaBookOpen,
     color: 'from-amber-500 to-orange-600',
